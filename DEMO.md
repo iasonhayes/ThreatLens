@@ -1,46 +1,62 @@
-# Demo
+# ThreatLens Demonstration
 
-A short walkthrough of the tool running end to end.
+## 1. Installation and Configuration
 
-## Record a short demo (2 to 3 minutes)
-Show these steps on screen (a screen recording, or a few clear screenshots):
+Dependencies are installed using:
 
-1. Install and configure:
-   ```
-   pip install -r requirements.txt
-   export QWEN_BASE_URL="http://your-server:8000/v1"
-   export QWEN_API_KEY="your-api-key"
-   ```
-2. Show the help so viewers see the options:
-   ```
-   python logtriage.py --help
-   ```
-3. Run it on a real log and generate a rule:
-   ```
-   python logtriage.py --input ssh_auth_log.txt --output results.csv --rule sigma --rule-out rule.txt
-   ```
-4. Open `results.csv` and `rule.txt` to show the output.
-5. Run the tests to show they pass:
-   ```
-   python -m pytest
-   ```
-6. Run the Semgrep static analysis scan:
-   ```
-   semgrep scan --config auto logtriage.py
-   ```
+pip install -r requirements.txt
 
-## Example run
+The Qwen server address and API key are configured
+through environment variables. Credentials are not
+hard-coded or published.
 
-```
-$ python logtriage.py --input ssh_auth_log.txt --rule sigma --rule-out rule.txt
-Connected. Model: Qwen/Qwen2.5-Coder-7B-Instruct
-Assessing 200 entries from ssh_auth_log.txt ...
-  BENIGN     121
-  SUSPICIOUS  58
-  MALICIOUS   21
-Wrote triage_results.csv
-Wrote rule.txt
-```
+## 2. Command-Line Interface
 
-Put your recording link (or screenshots) here, plus one or two sentences about
-what the tool does and what you would improve next.
+python logtriage.py --help
+
+![CLI options](screenshots/cli.png)
+
+## 3. Live Execution
+
+python logtriage.py --input ssh_auth_log.txt --output results.csv --json results.json --rule sigma --rule-out rule.txt --limit 25
+
+Actual results:
+
+- Model: qwen3-coder-next
+- Entries analyzed: 25
+- BENIGN: 16
+- SUSPICIOUS: 8
+- MALICIOUS: 1
+
+Generated files: results.csv, results.json, rule.txt.
+
+![Live execution](screenshots/execution.png)
+
+## 4. Generated Output
+
+![CSV results](screenshots/results.png)
+
+![Sigma detection rule](screenshots/rule.png)
+
+## 5. Unit Testing
+
+All five offline unit tests passed.
+
+![Unit tests](screenshots/pytest.png)
+
+## 6. Static Analysis
+
+Semgrep scanned the Python file using 290 rules
+and reported zero findings.
+
+![Semgrep scan](screenshots/semgrep.png)
+
+## Reflection
+
+ThreatLens automates security log classification
+and generates detection rules to help security
+analysts identify suspicious activity.
+
+In the future, I would improve processing speed,
+add support for additional log formats, and
+validate AI-generated detection rules before deployment.
